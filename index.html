@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en"
+  data-feedback-repo="Scottt1234/deck-nab"
+  data-deck-name="NAB · Distributed Marketing & Alerts">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAB × Salesforce · Distributed Marketing & Alerts</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    /* ─────────────────────────────────────────────────────────────
+       NAB scroll-narrative — Salesforce blue palette
+       Accent stays inside the blue family (Cloud Blue 68 / 80)
+       ───────────────────────────────────────────────────────────── */
+    :root {
+      --accent:   #00B3FF;
+      --accent-l: #90D0FE;
+      --max-w: 1180px;
+      --gutter: 56px;
+      --section-py: 140px;
+    }
+
+    /* Reset overflow so the page actually scrolls (tokens.css ships smooth-scroll already) */
+    html, body { overflow-x: hidden; }
+    body {
+      background: var(--white);
+      color: var(--body);
+      font-family: var(--font-body);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+
+    /* ── Navigation ──────────────────────────────────────────────── */
+    nav.top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: saturate(150%) blur(14px);
+      -webkit-backdrop-filter: saturate(150%) blur(14px);
+      border-bottom: 1px solid rgba(0,30,91,0.08);
+    }
+    nav.top .inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 18px var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    nav.top .lockup { display: flex; align-items: center; gap: 14px; }
+    nav.top img.sf { height: 26px; width: auto; display: block; }
+    nav.top .x {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    nav.top .nab {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      color: var(--sf-navy);
+    }
+    nav.top .spacer { flex: 1; }
+    nav.top .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sf-blue);
+      padding: 6px 12px;
+      border: 1px solid rgba(2,42,192,0.18);
+      border-radius: 999px;
+    }
+
+    /* ── Section scaffolding ─────────────────────────────────────── */
+    section {
+      padding: var(--section-py) var(--gutter);
+      position: relative;
+    }
+    section .inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    section.bg-off { background: var(--off-white); }
+    section.bg-navy {
+      background: var(--sf-navy);
+      color: var(--white);
+    }
+    section.bg-navy h2, section.bg-navy h3, section.bg-navy h4 { color: var(--white); }
+    section.bg-evening {
+      background: var(--grad-evening);
+      color: var(--white);
+    }
+    section.bg-evening h1, section.bg-evening h2, section.bg-evening h3, section.bg-evening h4 { color: var(--white); }
+
+    /* Eyebrows */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sf-blue);
+      margin-bottom: 22px;
+    }
+    section.bg-navy .eyebrow,
+    section.bg-evening .eyebrow { color: var(--accent); }
+
+    /* Headings — typographic hierarchy follows the apromore feel */
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--sf-navy);
+      margin: 0 0 28px;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--sf-blue-l);
+    }
+    section.bg-evening h1 em { color: var(--cloud-80); }
+
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(34px, 4.4vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.018em;
+      color: var(--sf-navy);
+      margin: 0 0 24px;
+      max-width: 900px;
+    }
+    h2 em { font-style: normal; color: var(--sf-blue); }
+    section.bg-navy h2 em,
+    section.bg-evening h2 em { color: var(--accent); }
+
+    h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--sf-navy);
+      margin: 0 0 10px;
+    }
+    section.bg-navy h3 { color: var(--white); }
+
+    p.lead {
+      font-size: clamp(18px, 1.6vw, 22px);
+      line-height: 1.55;
+      color: var(--body);
+      max-width: 760px;
+      margin: 0 0 36px;
+    }
+    section.bg-navy p.lead,
+    section.bg-evening p.lead { color: rgba(255,255,255,0.86); }
+
+    p { margin: 0 0 16px; }
+
+    /* Section divider line */
+    .hairline {
+      width: 56px; height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+    section.bg-navy .hairline,
+    section.bg-evening .hairline { background: var(--accent); }
+
+    /* ── HERO (Section 1) ────────────────────────────────────────── */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+    .hero-quotes {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .quote {
+      border-left: 3px solid var(--accent);
+      padding: 6px 0 6px 22px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 1.32;
+      color: var(--white);
+      letter-spacing: -0.005em;
+    }
+    .quote cite {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* Challenge theme strip */
+    .themes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 90px;
+      padding-top: 56px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    .theme {
+      color: var(--white);
+    }
+    .theme .n {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .theme h3 {
+      color: var(--white);
+      font-size: 22px;
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+    .theme p {
+      color: rgba(255,255,255,0.72);
+      font-size: 14.5px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* ── The Gap (Section 2) ─────────────────────────────────────── */
+    .gap-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 56px 0 64px;
+    }
+    .gap-stat {
+      background: var(--white);
+      border: 1px solid rgba(0,30,91,0.08);
+      border-radius: 16px;
+      padding: 36px 28px;
+    }
+    .gap-stat .val {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--sf-blue);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .gap-stat .lab {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .gap-gap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 28px;
+    }
+    .gap-side h3 { color: var(--sf-navy); margin-bottom: 18px; }
+    .gap-side ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .gap-side li {
+      padding: 14px 0;
+      border-top: 1px solid rgba(0,30,91,0.08);
+      font-size: 15.5px;
+      color: var(--body);
+    }
+    .gap-side li:first-child { border-top: none; padding-top: 0; }
+    .gap-side .label {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .gap-side.today .label {
+      background: rgba(0,30,91,0.06);
+      color: var(--sf-navy);
+    }
+    .gap-side.tomorrow .label {
+      background: rgba(0,179,255,0.14);
+      color: var(--sf-blue);
+    }
+
+    /* ── DM&A Intro (Section 3) ──────────────────────────────────── */
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 48px 0 64px;
+    }
+    .role {
+      background: var(--white);
+      border: 1px solid rgba(0,30,91,0.1);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .role:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -16px rgba(0,30,91,0.18);
+    }
+    .role .role-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(2,42,192,0.08);
+      color: var(--sf-blue);
+      margin-bottom: 16px;
+    }
+    .role h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .role p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Flow diagram */
+    .flow-wrap {
+      margin-top: 40px;
+      padding: 56px 40px;
+      background: var(--white);
+      border: 1px solid rgba(0,30,91,0.08);
+      border-radius: 20px;
+    }
+    .flow-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sf-blue);
+      margin-bottom: 36px;
+      text-align: center;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      align-items: start;
+      position: relative;
+    }
+    .flow-step {
+      position: relative;
+      text-align: center;
+      padding: 0 8px;
+    }
+    .flow-step .node {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--off-white);
+      border: 2px solid var(--sf-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .flow-step .node svg { width: 28px; height: 28px; }
+    .flow-step .num {
+      position: absolute;
+      top: -6px; right: -6px;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--sf-navy);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .flow-step h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--sf-navy);
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+    .flow-step p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+    /* Connector lines between steps (drawn via ::after on each step except the last) */
+    .flow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 31px;
+      left: calc(50% + 36px);
+      right: calc(-50% + 36px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--sf-blue), var(--accent));
+      z-index: 1;
+    }
+    .flow-tagline {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .flow-tagline strong {
+      color: var(--sf-navy);
+      font-weight: 700;
+    }
+
+    .promise {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 56px;
+    }
+    .promise > div {
+      padding: 22px 0;
+      border-top: 2px solid var(--accent);
+    }
+    .promise h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--sf-navy);
+      margin: 0 0 8px;
+    }
+    .promise p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ── Pain → Solution (Section 4) ─────────────────────────────── */
+    .map {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    .map-row {
+      display: contents;
+    }
+    .map-cell {
+      padding: 26px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .map-cell.pain {
+      color: rgba(255,255,255,0.7);
+      font-style: italic;
+      border-right: 1px solid rgba(255,255,255,0.16);
+    }
+    .map-cell.fix {
+      color: var(--white);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .map-cell.fix::before {
+      content: '';
+      flex: 0 0 8px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .map-head {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0 28px 18px;
+    }
+
+    /* ── Roadmap (Section 5) ─────────────────────────────────────── */
+    .road {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .phase {
+      background: var(--white);
+      border: 1px solid rgba(0,30,91,0.1);
+      border-radius: 16px;
+      padding: 36px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .phase::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+    .phase .when {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sf-blue);
+      margin-bottom: 8px;
+    }
+    .phase h3 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+    .phase .theme-line {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+    .phase ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .phase li {
+      padding: 12px 0;
+      border-top: 1px solid rgba(0,30,91,0.08);
+      font-size: 14.5px;
+      color: var(--body);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .phase li::before {
+      content: '';
+      flex: 0 0 6px;
+      width: 6px; height: 6px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--sf-blue);
+    }
+    .phase.live::before { background: var(--sf-blue); }
+    .phase.live .when { color: var(--sf-navy); }
+    .phase.live .pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0,179,255,0.18);
+      color: var(--sf-blue);
+      margin-left: 6px;
+    }
+
+    /* ── Proof (Section 6) ───────────────────────────────────────── */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 32px;
+    }
+    .proof-stat {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(72px, 9vw, 128px);
+      line-height: 0.95;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .proof-stat-label {
+      font-size: 17px;
+      color: rgba(255,255,255,0.78);
+      max-width: 380px;
+      line-height: 1.5;
+    }
+    .proof-card {
+      padding: 36px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+    }
+    .proof-card .who {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .proof-card h3 { font-size: 22px; margin-bottom: 14px; }
+    .proof-card p {
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ── Adobe positioning (Section 7) ───────────────────────────── */
+    .adobe-flow {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr 60px 1fr;
+      align-items: center;
+      gap: 0;
+      margin: 56px 0 24px;
+    }
+    .a-box {
+      background: var(--white);
+      border: 1px solid rgba(0,30,91,0.1);
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .a-box:hover { transform: translateY(-2px); }
+    .a-box .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .a-box h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 19px;
+      color: var(--sf-navy);
+      margin: 0 0 10px;
+    }
+    .a-box p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .a-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sf-blue);
+    }
+    .a-arrow svg { width: 32px; height: 32px; }
+
+    .adobe-summary {
+      margin-top: 56px;
+      padding: 32px 36px;
+      background: rgba(0,179,255,0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+    }
+    .adobe-summary p {
+      font-size: 17px;
+      color: var(--sf-navy);
+      line-height: 1.5;
+      margin: 0;
+      max-width: 800px;
+    }
+    .adobe-summary strong { color: var(--sf-blue); }
+
+    /* ── Closing (Section 8) ─────────────────────────────────────── */
+    section.close {
+      text-align: center;
+      padding-top: 180px;
+      padding-bottom: 180px;
+    }
+    section.close h2 {
+      font-size: clamp(40px, 5.6vw, 72px);
+      max-width: 880px;
+      margin: 0 auto 32px;
+      line-height: 1.08;
+    }
+    section.close h2 em { color: var(--accent); }
+    section.close .ask {
+      font-size: clamp(22px, 2vw, 28px);
+      color: rgba(255,255,255,0.9);
+      max-width: 620px;
+      margin: 0 auto 56px;
+      font-family: var(--font-display);
+      font-weight: 600;
+    }
+    section.close .meta {
+      display: inline-flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    section.close .meta span:before {
+      content: '·';
+      margin-right: 20px;
+      color: rgba(255,255,255,0.3);
+    }
+    section.close .meta span:first-child:before { content: none; margin: 0; }
+
+    /* Footer attribution */
+    footer.attrib {
+      background: var(--sf-navy);
+      color: rgba(255,255,255,0.5);
+      padding: 32px var(--gutter);
+      font-size: 12px;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+    footer.attrib a {
+      color: var(--cloud-80);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer.attrib a:hover { color: var(--accent); }
+
+    /* ── Scroll-triggered fade-in ────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22,0.7,0.3,1),
+                  transform 0.7s cubic-bezier(0.22,0.7,0.3,1);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal.d1 { transition-delay: 0.08s; }
+    .reveal.d2 { transition-delay: 0.16s; }
+    .reveal.d3 { transition-delay: 0.24s; }
+    .reveal.d4 { transition-delay: 0.32s; }
+    .reveal.d5 { transition-delay: 0.40s; }
+    .reveal.d6 { transition-delay: 0.48s; }
+
+    /* ── Responsive ──────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      :root { --section-py: 96px; --gutter: 28px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+      .themes { grid-template-columns: 1fr; gap: 36px; }
+      .gap-stats { grid-template-columns: 1fr; }
+      .gap-gap { grid-template-columns: 1fr; gap: 32px; }
+      .roles { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: repeat(2, 1fr); gap: 32px 0; }
+      .flow-step:not(:last-child)::after { display: none; }
+      .promise { grid-template-columns: 1fr; }
+      .map { grid-template-columns: 1fr; }
+      .map-cell.pain { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .road { grid-template-columns: 1fr; }
+      .proof-grid { grid-template-columns: 1fr; gap: 40px; }
+      .adobe-flow { grid-template-columns: 1fr; gap: 16px; }
+      .a-arrow { transform: rotate(90deg); padding: 0; }
+      nav.top .inner { padding: 14px var(--gutter); }
+      nav.top .tag { display: none; }
+    }
+    @media (max-width: 560px) {
+      .flow { grid-template-columns: 1fr; }
+      .gap-stat .val { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────────────────────────── -->
+  <nav class="top">
+    <div class="inner">
+      <div class="lockup">
+        <img class="sf" src="assets/logos/Salesforce-Corporate-Logo-Horiz-RGB.svg" alt="Salesforce" />
+        <span class="x">×</span>
+        <span class="nab">NAB</span>
+      </div>
+      <div class="spacer"></div>
+      <span class="tag">For NAB · Confidential</span>
+    </div>
+  </nav>
+
+  <!-- ─────────────────────────────────────────────────────────────
+       SECTION 1 — The problem NAB already identified
+       ───────────────────────────────────────────────────────────── -->
+  <section class="bg-evening">
+    <div class="inner">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow reveal">From your eCRM Discovery · 2026</div>
+          <h1 class="reveal d1">
+            Your bankers told us<br/>
+            <em>what's broken.</em>
+          </h1>
+          <p class="lead reveal d2">
+            Across twelve workshops with twenty NAB executives, three themes came up over and again — in their words, not ours.
+          </p>
+        </div>
+        <div class="hero-quotes">
+          <div class="quote reveal d3">
+            "Are we using this as a Sales Tool — or just a Compliance Tool?"
+            <cite>NAB Executive · eCRM Discovery</cite>
+          </div>
+          <div class="quote reveal d4">
+            "eCRM does nothing for me with respect to Sales."
+            <cite>NAB Banker · eCRM Discovery</cite>
+          </div>
+          <div class="quote reveal d5">
+            "We capture call information using pen and paper, or with OneNote."
+            <cite>NAB Banker · eCRM Discovery</cite>
+          </div>
+        </div>
+      </div>
+
+      <div class="themes">
+        <div class="theme reveal">
+          <div class="n">Theme 01</div>
+          <h3>Unlocking banker productivity</h3>
+          <p>Heavy app swivelling between eCRM, Siebel, NabOne. Manual entry. Limited automation. No customer 360.</p>
+        </div>
+        <div class="theme reveal d1">
+          <div class="n">Theme 02</div>
+          <h3>Underutilisation as a sales engine</h3>
+          <p>Used as capture and compliance, not sales. Bankers filling gaps with spreadsheets and Outlook. No leads-to-campaign connection.</p>
+        </div>
+        <div class="theme reveal d2">
+          <div class="n">Theme 03</div>
+          <h3>Lack of real-time sales intelligence</h3>
+          <p>No team pipeline or analytics. Daily Excel exports to manage bankers. "Power BI just presents data — no insights."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────
+       SECTION 2 — The gap
+       ───────────────────────────────────────────────────────────── -->
+  <section>
+    <div class="inner">
+      <div class="hairline reveal"></div>
+      <div class="eyebrow reveal">The gap</div>
+      <h2 class="reveal d1">
+        Seven thousand bankers in Salesforce — <em>and no way to talk to a customer from inside it.</em>
+      </h2>
+      <p class="lead reveal d2">
+        Corporate marketing creates the content. Bankers own the relationship. Between them sits a gap — and right now, Outlook, spreadsheets and pen-and-paper are filling it.
+      </p>
+
+      <div class="gap-stats">
+        <div class="gap-stat reveal">
+          <div class="val">7,000+</div>
+          <div class="lab">NAB bankers across Personal Bank, B&amp;PB, and C&amp;IB — all on the same Salesforce instance.</div>
+        </div>
+        <div class="gap-stat reveal d1">
+          <div class="val">0</div>
+          <div class="lab">Structured ways to send a compliant, personalised, tracked message from a CRM record today.</div>
+        </div>
+        <div class="gap-stat reveal d2">
+          <div class="val">3</div>
+          <div class="lab">Tools bankers currently use to bridge the gap: Outlook, spreadsheets, OneNote. None of them tracked.</div>
+        </div>
+      </div>
+
+      <div class="gap-gap">
+        <div class="gap-side today reveal">
+          <span class="label">Today</span>
+          <h3>How the gap gets filled</h3>
+          <ul>
+            <li>Ad-hoc emails from Outlook — untracked, off-brand, non-compliant</li>
+            <li>Generic corporate blasts — impersonal, often ignored</li>
+            <li>Spreadsheets to manage customer follow-ups</li>
+            <li>Daily exports of Salesforce data into Excel</li>
+            <li>No engagement signals flowing back into CRM</li>
+          </ul>
+        </div>
+        <div class="gap-side tomorrow reveal d2">
+          <span class="label">With DM&amp;A</span>
+          <h3>How the gap closes</h3>
+          <ul>
+            <li>Marketing-approved templates surfaced inside the CRM record</li>
+            <li>Banker personalises the unlocked regions in seconds</li>
+            <li>Send goes via authenticated NAB sender domain</li>
+            <li>Full audit trail attributed back to the CRM record</li>
+            <li>Opens and clicks flow back as engagement signal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────
+       SECTION 3 — Introducing DM&A
+       ───────────────────────────────────────────────────────────── -->
+  <section class="bg-off">
+    <div class="inner">
+      <div class="hairline reveal"></div>
+      <div class="eyebrow reveal">Introducing</div>
+      <h2 class="reveal d1">Distributed Marketing &amp; Alerts.</h2>
+      <p class="lead reveal d2">
+        A sales communications module — not a marketing platform. Three roles. One seamless workflow. The banker never leaves Salesforce.
+      </p>
+
+      <div class="roles">
+        <div class="role reveal">
+          <span class="role-tag">Marketing &amp; Compliance</span>
+          <h3>Set the boundary.</h3>
+          <p>Build branded templates with locked and unlocked regions. Lock legal footer, consent language, and brand elements. Approve once, distribute everywhere.</p>
+        </div>
+        <div class="role reveal d1">
+          <span class="role-tag">Admin</span>
+          <h3>Wire it in.</h3>
+          <p>Enable DM&amp;A in Setup. Assign the Send Distributed Marketing Messages permission. Drop the Distributed Messages component onto record pages.</p>
+        </div>
+        <div class="role reveal d2">
+          <span class="role-tag">Banker</span>
+          <h3>Send in sixty seconds.</h3>
+          <p>Open a customer record. Pick the right template. Personalise the unlocked content. Send — without leaving Salesforce. Every send tracked and attributed.</p>
+        </div>
+      </div>
+
+      <div class="flow-wrap reveal d3">
+        <div class="flow-title">The end-to-end flow</div>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="node">
+              <span class="num">1</span>
+              <!-- gear icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sf-blue)">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+            <h4>Admin enables</h4>
+            <p>DM&amp;A turned on in Setup. Permissions assigned.</p>
+          </div>
+          <div class="flow-step">
+            <div class="node">
+              <span class="num">2</span>
+              <!-- template/document icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sf-blue)">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="9" y1="13" x2="15" y2="13"/>
+                <line x1="9" y1="17" x2="13" y2="17"/>
+              </svg>
+            </div>
+            <h4>Marketing builds</h4>
+            <p>Compliant template — locked brand, unlocked personalisation.</p>
+          </div>
+          <div class="flow-step">
+            <div class="node">
+              <span class="num">3</span>
+              <!-- lightning/flow icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sf-blue)">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h4>Flow wires it</h4>
+            <p>Event-triggered Flow activates the campaign.</p>
+          </div>
+          <div class="flow-step">
+            <div class="node">
+              <span class="num">4</span>
+              <!-- user/banker icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sf-blue)">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <h4>Banker opens record</h4>
+            <p>Selects template from Distributed Messages component.</p>
+          </div>
+          <div class="flow-step">
+            <div class="node">
+              <span class="num">5</span>
+              <!-- send icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sf-blue)">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </div>
+            <h4>Personalise &amp; send</h4>
+            <p>Edit unlocked content. Send from NAB authenticated domain.</p>
+          </div>
+          <div class="flow-step">
+            <div class="node">
+              <span class="num">6</span>
+              <!-- chart icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--sf-blue)">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+                <line x1="3" y1="20" x2="21" y2="20"/>
+              </svg>
+            </div>
+            <h4>Engagement returns</h4>
+            <p>Opens, clicks attributed back to the CRM record.</p>
+          </div>
+        </div>
+        <div class="flow-tagline">
+          <strong>Under sixty seconds, banker-side.</strong> Every send tracked. Every signal back in CRM.
+        </div>
+      </div>
+
+      <div class="promise">
+        <div class="reveal">
+          <h4>Never leave Salesforce.</h4>
+          <p>The send happens inside the CRM record. No second platform. No second login.</p>
+        </div>
+        <div class="reveal d1">
+          <h4>Compliance built in.</h4>
+          <p>Marketing controls the boundary. Bankers can only edit what's been unlocked.</p>
+        </div>
+        <div class="reveal d2">
+          <h4>Full audit trail.</h4>
+          <p>Who sent what, to whom, when. Engagement flows back as a CRM signal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────
+       SECTION 4 — Pain → Solution mapping (accent dark section)
+       ───────────────────────────────────────────────────────────── -->
+  <section class="bg-navy">
+    <div class="inner">
+      <div class="hairline reveal"></div>
+      <div class="eyebrow reveal">Mapped to your discovery</div>
+      <h2 class="reveal d1">Every pain point you raised — <em>has a DM&amp;A answer.</em></h2>
+      <p class="lead reveal d2">
+        These rows are taken from the eCRM Discovery readback. Left column: what your bankers said. Right column: what DM&amp;A does about it.
+      </p>
+
+      <div class="map reveal d3">
+        <div class="map-head">NAB pain point — from discovery</div>
+        <div class="map-head">How DM&amp;A addresses it</div>
+
+        <div class="map-cell pain">"Limited automation, alerts or notifications."</div>
+        <div class="map-cell fix">AI-powered Engagement Insights and event-triggered sends.</div>
+
+        <div class="map-cell pain">"Lack of leads quality, nurturing and connection to campaign management."</div>
+        <div class="map-cell fix">Templates wired into Marketing Cloud journeys with full engagement tracking.</div>
+
+        <div class="map-cell pain">"Used as capture and compliance tool, not a sales tool."</div>
+        <div class="map-cell fix">Bankers empowered to act on CRM signals with approved communications.</div>
+
+        <div class="map-cell pain">"Bankers still using spreadsheets and Outlook for outreach."</div>
+        <div class="map-cell fix">Single-pane-of-glass sends directly from Salesforce records.</div>
+
+        <div class="map-cell pain">"Heavy app-switching between eCRM and other systems."</div>
+        <div class="map-cell fix">Everything lives inside Salesforce — no additional platform required.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────
+       SECTION 5 — What's coming (roadmap)
+       ───────────────────────────────────────────────────────────── -->
+  <section>
+    <div class="inner">
+      <div class="hairline reveal"></div>
+      <div class="eyebrow reveal">What's coming</div>
+      <h2 class="reveal d1">A three-release arc — <em>from GA today to multi-channel by next October.</em></h2>
+      <p class="lead reveal d2">
+        DM&amp;A is generally available now. Two further releases land in the next twelve months, deepening compliance controls and expanding into Slack, SMS, and agentic intelligence.
+      </p>
+
+      <div class="road">
+        <div class="phase live reveal">
+          <div class="when">Spring '26 · Live now <span class="pill">GA</span></div>
+          <h3>Unified foundation</h3>
+          <div class="theme-line">The core send experience.</div>
+          <ul>
+            <li>Quick 1-to-1 email send to leads and contacts</li>
+            <li>Quick list email send from list views</li>
+            <li>Campaign-member email send</li>
+            <li>Agentforce action: Engagement Insights Summary</li>
+          </ul>
+        </div>
+
+        <div class="phase reveal d1">
+          <div class="when">Summer '26 · June</div>
+          <h3>Compliance at scale</h3>
+          <div class="theme-line">Tighter controls. Better proof.</div>
+          <ul>
+            <li>Approved images and phrases</li>
+            <li>Personalised preview before send</li>
+            <li>Send on behalf of record owner</li>
+            <li>Scheduled sends</li>
+            <li>Sales email performance dashboard</li>
+            <li>Send to Person Accounts</li>
+          </ul>
+        </div>
+
+        <div class="phase reveal d2">
+          <div class="when">Winter '27 · October</div>
+          <h3>Multi-channel, agentic</h3>
+          <div class="theme-line">Beyond email. Beyond manual.</div>
+          <ul>
+            <li>Campaign Marketplace</li>
+            <li>Slack alerts</li>
+            <li>SMS message sending</li>
+            <li>Agent email personalisation</li>
+            <li>Restricted words &amp; approved subject lines</li>
+            <li>Sales adoption dashboard</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────
+       SECTION 6 — Banking proof point
+       ───────────────────────────────────────────────────────────── -->
+  <section class="bg-navy">
+    <div class="inner">
+      <div class="hairline reveal"></div>
+      <div class="eyebrow reveal">Proven in commercial banking</div>
+      <h2 class="reveal d1">A US commercial bank deployed this — <em>across fifteen million contacts.</em></h2>
+
+      <div class="proof-grid">
+        <div class="reveal d2">
+          <div class="proof-stat">15M</div>
+          <div class="proof-stat-label">
+            Contacts under Relationship-Manager-led, compliant communications at Capital One Commercial Bank — using the same module being proposed for NAB.
+          </div>
+        </div>
+        <div class="proof-card reveal d3">
+          <div class="who">Capital One Commercial Bank</div>
+          <h3>Why it matters for NAB</h3>
+          <p>
+            Capital One deployed DM&amp;A to let Relationship Managers send compliant communications and add customers to journeys directly from the CRM. The Sales Cloud integration connects every sales activity back to marketing engagement — closing exactly the loop your discovery workshops flagged as missing.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────
+       SECTION 7 — The Adobe question
+       ───────────────────────────────────────────────────────────── -->
+  <section class="bg-off">
+    <div class="inner">
+      <div class="hairline reveal"></div>
+      <div class="eyebrow reveal">The Adobe question</div>
+      <h2 class="reveal d1">This isn't a marketing platform. <em>It's a sales communications module.</em></h2>
+      <p class="lead reveal d2">
+        Adobe creates the content. Salesforce distributes it — through the right banker, to the right customer, at the right moment. The two systems sit alongside each other. Nothing has to move.
+      </p>
+
+      <div class="adobe-flow reveal d3">
+        <div class="a-box">
+          <div class="tag">Adobe</div>
+          <h4>Content &amp; brand</h4>
+          <p>Campaign assets, copy, visual brand — created where you create them today.</p>
+        </div>
+        <div class="a-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+        <div class="a-box">
+          <div class="tag">Salesforce</div>
+          <h4>Distribution &amp; signal</h4>
+          <p>CRM-aware routing through the right banker. Compliance, audit trail, engagement loop.</p>
+        </div>
+        <div class="a-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+        <div class="a-box">
+          <div class="tag">Customer</div>
+          <h4>Personal &amp; relevant</h4>
+          <p>A message from their banker, on brand, on time — and tracked back into the relationship.</p>
+        </div>
+      </div>
+
+      <div class="adobe-summary reveal d4">
+        <p>
+          <strong>Co-existence, not displacement.</strong> Adobe stays. The corporate content engine stays. DM&amp;A sits inside the CRM where your bankers already live — and gives them a compliant way to act on what marketing has already produced.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────────────────────
+       SECTION 8 — Close
+       ───────────────────────────────────────────────────────────── -->
+  <section class="bg-evening close">
+    <div class="inner">
+      <h2 class="reveal">
+        Your bankers told us the problem.<br/>
+        <em>The solution exists.</em>
+      </h2>
+      <div class="ask reveal d2">Worth a conversation?</div>
+      <div class="meta reveal d3">
+        <span>NAB × Salesforce</span>
+        <span>Distributed Marketing &amp; Alerts</span>
+        <span>2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Attribution footer ─────────────────────────────────────── -->
+  <footer class="attrib">
+    Designed by Decktools · Built by
+    <a href="https://www.linkedin.com/in/milestoolin/" target="_blank" rel="noopener">Miles Toolin</a>
+  </footer>
+
+  <!-- ── Scroll-triggered reveals ───────────────────────────────── -->
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+
+  <script src="feedback-widget.js"></script>
+</body>
+</html>
