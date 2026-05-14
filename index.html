@@ -500,29 +500,31 @@
       padding: 0 28px 18px;
     }
 
-    /* ── Roadmap (Section 5) ─────────────────────────────────────── */
-    .road {
+    /* ── Roadmap (Section 5) — simple horizontal indicator ───────── */
+    .road-indicator {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-top: 48px;
+      grid-template-columns: 1fr 40px 1fr 40px 1fr;
+      align-items: center;
+      gap: 0;
+      margin-top: 56px;
+      padding: 44px 0;
     }
-    .phase {
-      background: var(--white);
-      border: 1px solid rgba(0,30,91,0.1);
-      border-radius: 16px;
-      padding: 36px 30px;
+    .road-step {
+      text-align: center;
+      padding: 0 12px;
+    }
+    .road-step .dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--sf-blue);
+      margin: 0 auto 18px;
       position: relative;
-      overflow: hidden;
     }
-    .phase::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
+    .road-step.live .dot {
       background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(0,179,255,0.18);
     }
-    .phase .when {
+    .road-step .when {
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 13px;
@@ -531,40 +533,15 @@
       color: var(--sf-blue);
       margin-bottom: 8px;
     }
-    .phase h3 {
-      font-size: 22px;
-      margin-bottom: 4px;
+    .road-step.live .when { color: var(--sf-navy); }
+    .road-step .label {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--sf-navy);
+      line-height: 1.3;
     }
-    .phase .theme-line {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 26px;
-    }
-    .phase ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    .phase li {
-      padding: 12px 0;
-      border-top: 1px solid rgba(0,30,91,0.08);
-      font-size: 14.5px;
-      color: var(--body);
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .phase li::before {
-      content: '';
-      flex: 0 0 6px;
-      width: 6px; height: 6px;
-      margin-top: 8px;
-      border-radius: 50%;
-      background: var(--sf-blue);
-    }
-    .phase.live::before { background: var(--sf-blue); }
-    .phase.live .when { color: var(--sf-navy); }
-    .phase.live .pill {
+    .road-step .pill {
       display: inline-block;
       font-size: 10.5px;
       font-weight: 700;
@@ -575,6 +552,12 @@
       background: rgba(0,179,255,0.18);
       color: var(--sf-blue);
       margin-left: 6px;
+    }
+    .road-conn {
+      height: 2px;
+      background: linear-gradient(90deg, var(--sf-blue), var(--accent));
+      margin-bottom: 60px;
+      align-self: center;
     }
 
     /* ── Proof (Section 6) ───────────────────────────────────────── */
@@ -809,6 +792,9 @@
           </h1>
           <p class="lead reveal d2">
             Across twelve workshops with twenty NAB executives, three themes came up over and again — in their words, not ours.
+          </p>
+          <p class="lead reveal d2" style="margin-top:-12px;">
+            Your leadership's response was unambiguous: <em style="font-style:normal;color:var(--accent);font-weight:600;">let's move fast and start delivering outcomes.</em> Here's one that's ready.
           </p>
         </div>
         <div class="hero-quotes">
@@ -1069,56 +1055,34 @@
   </section>
 
   <!-- ─────────────────────────────────────────────────────────────
-       SECTION 5 — What's coming (roadmap)
+       SECTION 5 — Where it's heading (roadmap)
        ───────────────────────────────────────────────────────────── -->
   <section>
     <div class="inner">
       <div class="hairline reveal"></div>
-      <div class="eyebrow reveal">What's coming</div>
-      <h2 class="reveal d1">A three-release arc — <em>from GA today to multi-channel by next October.</em></h2>
+      <div class="eyebrow reveal">Where it's heading</div>
+      <h2 class="reveal d1">GA today — <em>with compliance and multi-channel capabilities landing across the next two releases.</em></h2>
       <p class="lead reveal d2">
-        DM&amp;A is generally available now. Two further releases land in the next twelve months, deepening compliance controls and expanding into Slack, SMS, and agentic intelligence.
+        DM&amp;A is live now with the core send experience: 1-to-1, list, and campaign-member sends with Agentforce engagement insights. Compliance controls at scale land in June. Multi-channel — including SMS and Slack alerts — and deeper agentic intelligence arrive in October. The foundation is production-ready today.
       </p>
 
-      <div class="road">
-        <div class="phase live reveal">
-          <div class="when">Spring '26 · Live now <span class="pill">GA</span></div>
-          <h3>Unified foundation</h3>
-          <div class="theme-line">The core send experience.</div>
-          <ul>
-            <li>Quick 1-to-1 email send to leads and contacts</li>
-            <li>Quick list email send from list views</li>
-            <li>Campaign-member email send</li>
-            <li>Agentforce action: Engagement Insights Summary</li>
-          </ul>
+      <div class="road-indicator reveal d3">
+        <div class="road-step live">
+          <div class="dot"></div>
+          <div class="when">Spring '26 <span class="pill">Live now</span></div>
+          <div class="label">Core send experience</div>
         </div>
-
-        <div class="phase reveal d1">
+        <div class="road-conn"></div>
+        <div class="road-step">
+          <div class="dot"></div>
           <div class="when">Summer '26 · June</div>
-          <h3>Compliance at scale</h3>
-          <div class="theme-line">Tighter controls. Better proof.</div>
-          <ul>
-            <li>Approved images and phrases</li>
-            <li>Personalised preview before send</li>
-            <li>Send on behalf of record owner</li>
-            <li>Scheduled sends</li>
-            <li>Sales email performance dashboard</li>
-            <li>Send to Person Accounts</li>
-          </ul>
+          <div class="label">Compliance at scale</div>
         </div>
-
-        <div class="phase reveal d2">
+        <div class="road-conn"></div>
+        <div class="road-step">
+          <div class="dot"></div>
           <div class="when">Winter '27 · October</div>
-          <h3>Multi-channel, agentic</h3>
-          <div class="theme-line">Beyond email. Beyond manual.</div>
-          <ul>
-            <li>Campaign Marketplace</li>
-            <li>Slack alerts</li>
-            <li>SMS message sending</li>
-            <li>Agent email personalisation</li>
-            <li>Restricted words &amp; approved subject lines</li>
-            <li>Sales adoption dashboard</li>
-          </ul>
+          <div class="label">Multi-channel &amp; agentic</div>
         </div>
       </div>
     </div>
@@ -1131,20 +1095,20 @@
     <div class="inner">
       <div class="hairline reveal"></div>
       <div class="eyebrow reveal">Proven in commercial banking</div>
-      <h2 class="reveal d1">A US commercial bank deployed this — <em>across fifteen million contacts.</em></h2>
+      <h2 class="reveal d1">A major US commercial bank deployed this — <em>across fifteen million contacts.</em></h2>
 
       <div class="proof-grid">
         <div class="reveal d2">
           <div class="proof-stat">15M</div>
           <div class="proof-stat-label">
-            Contacts under Relationship-Manager-led, compliant communications at Capital One Commercial Bank — using the same module being proposed for NAB.
+            Contacts under Relationship-Manager-led, compliant communications at a major US commercial bank — using the same module being proposed for NAB.
           </div>
         </div>
         <div class="proof-card reveal d3">
-          <div class="who">Capital One Commercial Bank</div>
-          <h3>Why it matters for NAB</h3>
+          <div class="who">Why it matters for NAB</div>
+          <h3>Closing exactly the loop your workshops flagged.</h3>
           <p>
-            Capital One deployed DM&amp;A to let Relationship Managers send compliant communications and add customers to journeys directly from the CRM. The Sales Cloud integration connects every sales activity back to marketing engagement — closing exactly the loop your discovery workshops flagged as missing.
+            This bank deployed DM&amp;A to let Relationship Managers send compliant communications and add customers to journeys directly from the CRM. The Sales Cloud integration connects every sales activity back to marketing engagement — closing exactly the loop your discovery workshops flagged as missing.
           </p>
         </div>
       </div>
@@ -1161,6 +1125,9 @@
       <h2 class="reveal d1">This isn't a marketing platform. <em>It's a sales communications module.</em></h2>
       <p class="lead reveal d2">
         Adobe creates the content. Salesforce distributes it — through the right banker, to the right customer, at the right moment. The two systems sit alongside each other. Nothing has to move.
+      </p>
+      <p class="lead reveal d2" style="margin-top:-12px;">
+        Whether the starting point is campaign-connected nurturing or compliant outreach from individual bankers, DM&amp;A meets both <em style="font-style:normal;color:var(--sf-blue);font-weight:600;">without touching Adobe's domain.</em>
       </p>
 
       <div class="adobe-flow reveal d3">
@@ -1207,10 +1174,10 @@
   <section class="bg-evening close">
     <div class="inner">
       <h2 class="reveal">
-        Your bankers told us the problem.<br/>
-        <em>The solution exists.</em>
+        You've done the discovery. Your executives are aligned.<br/>
+        <em>This is the piece that arms your bankers to act on it.</em>
       </h2>
-      <div class="ask reveal d2">Worth a conversation?</div>
+      <div class="ask reveal d2">Ready when you are.</div>
       <div class="meta reveal d3">
         <span>NAB × Salesforce</span>
         <span>Distributed Marketing &amp; Alerts</span>
